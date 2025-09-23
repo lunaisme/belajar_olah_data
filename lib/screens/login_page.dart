@@ -96,14 +96,17 @@ class _LoginPageState extends State<LoginPage> {
     username = usernameC.text;
     password = passwordC.text;
 
-    if(username == 'admin' && password == '123'){
-      Navigator.push(context, MaterialPageRoute(builder: (context){
-        return HomeScreen();
-      }));
+    if(password == '123'){
       setState(() {
         text = "Login Berhasil";
         isLoginSuccess = true;
       });
+      Navigator.pushReplacement(
+        context, 
+        MaterialPageRoute(builder: (context){
+          return HomePage(username: username,);
+        })
+        );
     }else{
       setState(() {
         text = "Login Gagal";
